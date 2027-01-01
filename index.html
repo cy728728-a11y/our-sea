@@ -134,7 +134,7 @@ function fate(o,dt){ // 먹히는 중 → 사라짐 → 다시 나타남. true�
  if(o.gone){o.gone-=dt;if(o.gone<=0&&o.belly){const s=o.belly;o.belly=null;o.gone=0;o.egg=1.8;o.x=Math.max(45,Math.min(W-45,s.x-s.face*s.img.width*s.scale*.44));o.y=s.y+s.img.height*s.scale*.2;say(o.x,o.y-50,'뿌직!','#8a5a2b');puff(o.x,o.y,5,9);if(ac)bloop(95)}
   else if(o.gone<=0){o.gone=0;const s=life.find(q=>q.fierce);if(!o.lead){if(s)o.x=s.x<W/2?R(W*.68,W*.9):R(W*.1,W*.32);o.y=o.ty=R(220,480)}puff(o.x,o.y,o.kind==='tiny'?3:14);if(o.kind!=='tiny')say(o.x,o.y-o.rad-10,'뿅!','#ffd54a')}}
  else if((o.vis??1)<1)o.vis=Math.min(1,o.vis+dt*1.6);return false}
-/* ---------- 낚시: 바늘이 내려와 물면 끌려 올라갔다가 60~120초 뒤 다시 나타난다 ---------- */
+/* ---------- 낚시: 바늘이 내려와 물면 끌려 올라갔다가 30초 뒤 다시 나타난다 ---------- */
 const hooks=[3,11,26].map(w=>({st:'off',wait:w,x:0,y:-60,ph:w}));
 const standing=o=>o.sway||o.kind==='ray'||o.kind==='jelly';
 const lip=o=>standing(o)?{x:o.x,y:o.y-(o.img?o.img.height*o.scale*.25:0)}:{x:o.x+o.face*o.rad*.7,y:o.y};
@@ -150,7 +150,7 @@ function fishing(h,dt){
    if(ac)bloop(700);h.st='up';break}
   if(h.left<0)h.st='up';if(h.st==='up'&&h.fish){h.fish.lure=null;h.fish=null}return}
  h.y-=(h.got?330:260)*dt;const tall=h.got?(h.got.img?Math.max(h.got.img.width,h.got.img.height)*h.got.scale:h.got.rad*3)+80:0;
- if(h.y<-60-tall){if(h.got){h.got.hook=null;h.got.hang=0;h.got.vis=0;h.got.gone=R(60,120);h.got=null}h.st='off';h.cut=0;h.wait=R(12,26)}}
+ if(h.y<-60-tall){if(h.got){h.got.hook=null;h.got.hang=0;h.got.vis=0;h.got.gone=30;h.got=null}h.st='off';h.cut=0;h.wait=R(12,26)}}
 function drawHook(h){if(h.st==='off')return;const x=hx(h),y=h.y,top=h.cut?y-90:-20;g.strokeStyle='#ffffffcc';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(h.cut?x+12:h.x,top);g.quadraticCurveTo(x+(h.got?0:10),(top+y)/2,x,y-44);g.stroke();
  g.save();g.translate(x,y);g.scale(1.25,1.25);shape(g,'M0-34V2C0 18-22 18-22 2L-22-4',0,'#40506a',8);shape(g,'M0-34V2C0 18-22 18-22 2L-22-4',0,'#dfe7f0',4.5);shape(g,'M-22-5L-15 3',0,'#dfe7f0',4);g.strokeStyle='#dfe7f0';g.lineWidth=3.5;g.beginPath();g.arc(0,-38,4.5,0,TAU);g.stroke();
  if(!h.got&&!h.cut){const w=Math.sin(t*6+h.ph)*4;shape(g,`M-4 10Q${-12+w} 22 -3 28Q${6+w} 34 ${-3+w} 42`,0,'#c9526e',9);shape(g,`M-4 10Q${-12+w} 22 -3 28Q${6+w} 34 ${-3+w} 42`,0,'#ff8fa8',5.5)}g.restore()}
